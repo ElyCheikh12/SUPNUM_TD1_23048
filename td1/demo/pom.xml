@@ -68,6 +68,15 @@
     <version>9.0.0</version>
 </dependency>
 
+
+
+<!-- <SOAP> -->
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-web-services</artifactId>
+</dependency>
+
+
 	</dependencies>
 
 	<build>

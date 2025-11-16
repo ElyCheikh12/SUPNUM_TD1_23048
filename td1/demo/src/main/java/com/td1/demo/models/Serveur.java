@@ -12,7 +12,7 @@ public class Serveur {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private String nom;
+    private String name;
     private boolean status;
 
 }

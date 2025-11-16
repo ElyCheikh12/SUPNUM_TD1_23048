@@ -25,7 +25,7 @@ public class ServeurService {
     public ResponseEntity<?> renommerserveur(Long id, String name ) {
         Serveur existingServeur = serveurRepo.findById(id).orElse(null);
         if (existingServeur != null) {
-            existingServeur.setNom(name);
+            existingServeur.setName(name);
             serveurRepo.save(existingServeur);
         }
         return ResponseEntity.ok("Serveur renamed successfully");
