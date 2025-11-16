@@ -8,11 +8,12 @@ import lombok.Data;
 
 @Entity
 @Data
-public class Serveur {
+public class Server {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private String nom;
+    private String name;
+    private String ipAddress;
     private boolean status;
 
 }

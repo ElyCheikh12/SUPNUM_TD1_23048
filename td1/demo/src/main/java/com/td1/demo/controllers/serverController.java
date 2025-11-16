@@ -2,8 +2,8 @@ package com.td1.demo.controllers;
 
 import org.springframework.web.bind.annotation.RestController;
 
-import com.td1.demo.models.Serveur;
-import com.td1.demo.services.ServeurService;
+import com.td1.demo.models.Server;
+import com.td1.demo.services.ServerService;
 
 import java.util.List;
 
@@ -19,17 +19,17 @@ import org.springframework.web.bind.annotation.RequestBody;
 
 
 @RestController
-public class serveurController {
+public class serverController {
 
     @Autowired
-    private ServeurService serveurService;
-    @PostMapping("/creeservice")
-    public ResponseEntity<?> creeservice(@RequestBody Serveur srv) {
+    private ServerService serveurService;
+    @PostMapping("/createServer")
+    public ResponseEntity<?> creeservice(@RequestBody Server srv) {
         return serveurService.creeservice(srv);
     }
 
-    @GetMapping("/listerServeur")
-    public List<Serveur> getServeurs() {
+    @GetMapping("/listServers")
+    public List<Server> getServeurs() {
         return serveurService.getAllServeurs();
     }
 
@@ -38,21 +38,21 @@ public class serveurController {
         return serveurService.renommerserveur(id, name);
     }
 
-     @GetMapping("/getStatusserveur/{id}")
+     @GetMapping("/getStatusServer/{id}")
      public ResponseEntity<String> getStatusserveur(@PathVariable Long id) {
         return serveurService.getStatusserveur(id);
     }
     
-    @GetMapping("/demarerServeur/{id}")
+    @GetMapping("/startServer/{id}")
      public ResponseEntity<?> demarerServeur(@PathVariable Long id) {
         return serveurService.demarerServeur(id);
     }
-    @GetMapping("/arreterServeur/{id}")
+    @GetMapping("/stopServer/{id}")
      public ResponseEntity<?> arreterServeur(@PathVariable Long id) {
         return serveurService.arreterServeur(id);
     }
 
-    @DeleteMapping("/deleteServeur/{id}")
+    @DeleteMapping("/deleteServer/{id}")
     public ResponseEntity<?> deleteServeur(@PathVariable Long id) {
         return serveurService.deleteServeur(id);
     }

@@ -6,32 +6,32 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
-import com.td1.demo.models.Serveur;
-import com.td1.demo.reposotory.ServeurRepo;
+import com.td1.demo.models.Server;
+import com.td1.demo.reposotory.ServerRepo;
 
 @Service
-public class ServeurService {
+public class ServerService {
 
     @Autowired
-    private ServeurRepo serveurRepo;
-    public ResponseEntity<?> creeservice(Serveur srv) {
+    private ServerRepo serveurRepo;
+    public ResponseEntity<?> creeservice(Server srv) {
         serveurRepo.save(srv);
         return ResponseEntity.ok("Serveur created successfully");
         
     }
-    public List<Serveur> getAllServeurs() {
+    public List<Server> getAllServeurs() {
         return serveurRepo.findAll();
     }
     public ResponseEntity<?> renommerserveur(Long id, String name ) {
-        Serveur existingServeur = serveurRepo.findById(id).orElse(null);
+        Server existingServeur = serveurRepo.findById(id).orElse(null);
         if (existingServeur != null) {
-            existingServeur.setNom(name);
+            existingServeur.setName(name);
             serveurRepo.save(existingServeur);
         }
         return ResponseEntity.ok("Serveur renamed successfully");
     }
     public ResponseEntity<String> getStatusserveur(Long id) {
-        Serveur existingServeur = serveurRepo.findById(id).orElse(null);
+        Server existingServeur = serveurRepo.findById(id).orElse(null);
         if (existingServeur != null) {
             boolean status = existingServeur.isStatus();
             return ResponseEntity.ok(String.valueOf(status));
@@ -39,7 +39,7 @@ public class ServeurService {
         return ResponseEntity.badRequest().body("Serveur not found");
     }
     public ResponseEntity<?> demarerServeur(Long id) {
-        Serveur existingServeur = serveurRepo.findById(id).orElse(null);
+        Server existingServeur = serveurRepo.findById(id).orElse(null);
         if (existingServeur != null) {
             existingServeur.setStatus(true);
             serveurRepo.save(existingServeur);
@@ -47,7 +47,7 @@ public class ServeurService {
         return ResponseEntity.ok("Serveur started successfully");
     }
     public ResponseEntity<?> arreterServeur(Long id) {
-        Serveur existingServeur = serveurRepo.findById(id).orElse(null);
+        Server existingServeur = serveurRepo.findById(id).orElse(null);
         if (existingServeur != null) {
             existingServeur.setStatus(false);
             serveurRepo.save(existingServeur);
@@ -55,7 +55,7 @@ public class ServeurService {
         return ResponseEntity.ok("Serveur stopped successfully");
     }
     public ResponseEntity<?> deleteServeur(Long id) {
-        Serveur existingServeur = serveurRepo.findById(id).orElse(null);
+        Server existingServeur = serveurRepo.findById(id).orElse(null);
         if (existingServeur != null) {
             if (existingServeur.isStatus()) {
                 return ResponseEntity.badRequest().body("Cannot delete a running serveur");
